@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DailyMate — Your Daily Companion</title>
+  <meta name="description" content="A simple daily dashboard with a personal greeting and today's weather.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233f6590'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="DailyMate home">
+        <span class="logo-mark" aria-hidden="true"></span>DailyMate
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#weather">Weather</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Personal welcome -->
+    <section id="home" class="welcome" aria-labelledby="greeting">
+      <div>
+        <p class="eyebrow" id="today-label"></p>
+        <h1 id="greeting">Welcome to DailyMate</h1>
+        <p class="welcome-sub" id="welcome-sub">Tell us your name and we'll remember it for an hour.</p>
+      </div>
+
+      <form id="name-form" class="name-form" novalidate>
+        <label for="name-input">Your name</label>
+        <div class="input-row">
+          <input type="text" id="name-input" maxlength="40" autocomplete="given-name" placeholder="e.g. Ali">
+          <button type="submit" class="btn btn-primary">Remember Me</button>
+        </div>
+        <p class="form-message" id="name-message" role="status" aria-live="polite"></p>
+        <button type="button" class="link-btn" id="forget-btn" hidden>Forget my name</button>
+      </form>
+    </section>
+
+    <!-- Weather dashboard -->
+    <section id="weather" class="weather" aria-labelledby="weather-title">
+      <div class="section-head">
+        <h2 id="weather-title">Today's weather</h2>
+        <form id="search-form" class="search-form" role="search" novalidate>
+          <label for="city-input" class="visually-hidden">Search city</label>
+          <input type="search" id="city-input" placeholder="Search for a city" autocomplete="off" maxlength="60">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+      </div>
+
+      <p class="status error" id="weather-error" role="alert" hidden></p>
+      <div class="status loading" id="weather-loading" role="status" hidden>
+        <span class="spinner" aria-hidden="true"></span> Loading weather…
+      </div>
+
+      <div id="weather-content" hidden>
+        <div class="weather-grid">
+          <article class="card current-card" aria-label="Current weather">
+            <div class="current-top">
+              <div>
+                <h3 class="location" id="location-name"></h3>
+                <p class="muted" id="local-date"></p>
+              </div>
+              <div class="condition-icon" id="condition-icon" aria-hidden="true"></div>
+            </div>
+            <p class="temp" id="temp-current" aria-label="Current temperature"></p>
+            <p class="condition-text" id="condition-text"></p>
+            <p class="muted high-low">
+              <span>H: <strong id="temp-max"></strong></span>
+              <span>L: <strong id="temp-min"></strong></span>
+            </p>
+          </article>
+
+          <div class="stats">
+            <article class="card stat">
+              <p class="stat-label">Feels like</p>
+              <p class="stat-value" id="feels-like"></p>
+            </article>
+            <article class="card stat">
+              <p class="stat-label">Humidity</p>
+              <p class="stat-value" id="humidity"></p>
+            </article>
+            <article class="card stat">
+              <p class="stat-label">Wind</p>
+              <p class="stat-value" id="wind"></p>
+            </article>
+            <article class="card stat">
+              <p class="stat-label">Sunrise</p>
+              <p class="stat-value" id="sunrise"></p>
+            </article>
+            <article class="card stat">
+              <p class="stat-label">Sunset</p>
+              <p class="stat-value" id="sunset"></p>
+            </article>
+            <article class="card stat">
+              <p class="stat-label">Local time</p>
+              <p class="stat-value" id="local-time"></p>
+            </article>
+          </div>
+        </div>
+
+        <article class="card hourly-card">
+          <h3>Hourly forecast</h3>
+          <ol class="hourly" id="hourly-list" tabindex="0" aria-label="Hourly forecast for today"></ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>DailyMate is a small web technologies project. It saves your name in a browser cookie and loads real forecasts from the Open-Meteo API for any city you search.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DailyMate</strong> — A simple daily dashboard built with HTML, CSS, JavaScript, browser cookies, and the Open-Meteo API.</p>
+      <p class="muted">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
